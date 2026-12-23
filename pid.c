@@ -54,6 +54,12 @@ get_pid_suffix(const libtop_psamp_t *psamp, char *suffix, size_t length)
 		proc_is_foreign = true;
 #endif
 		break;
+	case CPU_TYPE_ARM64:
+		proc_is_64 = true;
+#if !defined(__arm64__)
+		proc_is_foreign = true;
+#endif
+		break;
 	case CPU_TYPE_ARM:
 #if !defined(__arm__)
 		proc_is_foreign = true;

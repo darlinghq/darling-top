@@ -770,6 +770,10 @@ in_shared_region(mach_vm_address_t addr, cpu_type_t type)
 		size = SHARED_REGION_SIZE_ARM;
 		break;
 
+	case CPU_TYPE_ARM64:
+		base = SHARED_REGION_BASE_ARM64;
+		size = SHARED_REGION_SIZE_ARM64;
+		break;
 
 	case CPU_TYPE_X86_64:
 		base = SHARED_REGION_BASE_X86_64;
@@ -1391,6 +1395,8 @@ libtop_p_shreg_size(cpu_type_t type)
 	switch (type) {
 	case CPU_TYPE_ARM:
 		return SHARED_REGION_SIZE_ARM;
+	case CPU_TYPE_ARM64:
+		return SHARED_REGION_SIZE_ARM64;
 	case CPU_TYPE_POWERPC:
 		return SHARED_REGION_SIZE_PPC;
 	case CPU_TYPE_POWERPC64:
